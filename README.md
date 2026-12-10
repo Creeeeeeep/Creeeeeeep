@@ -10,3 +10,7 @@
 ## 技术栈
 
 ArkTS / ArkUI / HarmonyOS · Node.js · Python · GitHub Actions
+
+## 求职方向
+
+想找 AI 应用落地方向的工作：把模型、工具链和真实产品连起来，做出能跑完整的应用。
