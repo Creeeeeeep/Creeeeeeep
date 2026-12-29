@@ -1,28 +1,49 @@
-# 🎒creep
+# 🎒 creep · 2027 届
 
-做鸿蒙端侧应用和 Agent 运行时这两类东西：一边在 HarmonyOS 上把完整的小游戏写到真机可玩，一边在 Node.js 上搭多 Agent 会话的运行时骨架。
+**求职方向 · AI Agent 开发 / 记忆系统 / 上下文工程**
 
-## 在做的东西
+我在做一个通过 QQ 交互的个人 Agent。换了聊天窗口，怎样让它记得上次聊到哪儿？两条消息同时到达，怎样让它按顺序处理，又不耽误其他人的会话？
 
-- **[harmony-game-center](https://github.com/Creeeeeeep/harmony-game-center)** — 鸿蒙 ArkTS / ArkUI（Stage 模型）单机双人同屏小游戏合集，一个大厅 + 6 款游戏，389 项逻辑用例全部通过，已在真机手测。
-- **[agent-session-runtime](https://github.com/Creeeeeeep/agent-session-runtime)** — Node.js 写的多 Agent 会话运行时骨架：约 1.27 万行可读子集，105 项桥接单测，7 个自研 DSH 插件，`node mock/run.mjs` 可离线跑通全链路。 开发方式是 AI 辅助编码，我负责需求拆解、架构设计与验收。
+这两个问题分别带出了一个 Python 记忆项目和一个 Node.js 运行时。
 
-## 记忆系统
+## [agent-memory](https://github.com/Creeeeeeep/agent-memory) · 为什么记过的事查不到？
 
-给 QQ 里的陪伴型 Agent 做的一套本地记忆系统：跨窗口记住一个人。
+问句里说的是“住处”，记录里写的是“房子”。为了弄清检索失败的原因，我在同一份历史快照上做了 50 题对照。
 
-[![记忆星图](https://raw.githubusercontent.com/Creeeeeeep/agent-memory/main/assets/star-map-v3.jpg)](https://github.com/Creeeeeeep/agent-memory)
+| 查询方式 | 前五条里有直接答案的问题数 |
+| --- | ---: |
+| 整句关键词 | 2 / 50 |
+| 向量召回（严格口径） | 12 / 50 |
+| 人工选择关键词 | 47 / 50 |
 
-- **分层记忆**：短期（`NOW.md`）/ 长期（`MEMORY.md`）/ 情景（日页与原话）分开落盘，各有写入纪律。
-- **检索先量化再换方案**：50 题 A/B，整句关键词 hit@5 只有 4%，抽对查询词后 94% —— 该补 query rewrite，而不是换向量。
-- **写入门控 + 上下文预算**：候选记忆先过证据门控再落盘；600K 预算、用到 80% 提示交接。
+人工选词的 **94%** 让我决定优先研究查询构造。自动抽词的效果需要另行验证。公开仓库提供检索演示、分层存储和写入证据的设计记录，原始聊天留在本地。
 
-→ **[agent-memory](https://github.com/Creeeeeeep/agent-memory)** · 2534 条记忆、8 个星系的可视化在这里
+[实验方法与局限](https://github.com/Creeeeeeep/agent-memory/blob/main/docs/retrieval-ab.md) · [Python 检索演示](https://github.com/Creeeeeeep/agent-memory/blob/main/scripts/retrieval_demo.py) · [索引设计](https://github.com/Creeeeeeep/agent-memory/blob/main/docs/indexes.md)
 
-## 技术栈
+<details>
+<summary>查看记忆星图 · 2,534 条活跃记忆，8 个星系</summary>
 
-ArkTS / ArkUI / HarmonyOS · Node.js · Python · GitHub Actions
+[![记忆星图，按来源分区，亮度表示衰减后的权重](https://raw.githubusercontent.com/Creeeeeeep/agent-memory/main/assets/star-map-v3.jpg)](https://github.com/Creeeeeeep/agent-memory)
 
-## 求职方向
+图中展示的是 2026 年 12 月 10 日的脱敏快照。
 
-2027 届，想找 AI Agent / 记忆系统 / 上下文工程 方向的工作：把模型、工具链和真实产品连起来，做出能跨窗口记住人的应用。
+</details>
+
+## [agent-session-runtime](https://github.com/Creeeeeeep/agent-session-runtime) · 多会话如何排队和恢复？
+
+我把本地系统的会话队列、消息去重、记忆注入和宿主调用整理成一套可以离线运行的 Node.js 示例。项目还包含 7 个 DSH 插件，并逐模块标注了原创、重写与上游代码的来源。
+
+进入仓库根目录，使用 Node.js 20 或更高版本即可运行模拟宿主，无需接入真实聊天服务。
+
+```bash
+node mock/run.mjs
+```
+
+[队列实现](https://github.com/Creeeeeeep/agent-session-runtime/blob/main/bridge/src/queue.mjs) · [架构与取舍](https://github.com/Creeeeeeep/agent-session-runtime/blob/main/docs/architecture.md) · [模块来源](https://github.com/Creeeeeeep/agent-session-runtime/blob/main/bridge/README.md) · [CI 记录](https://github.com/Creeeeeeep/agent-session-runtime/actions)
+
+## 其他作品
+
+- [HarmonyOS 双人游戏中心](https://github.com/Creeeeeeep/harmony-game-center) · 用 ArkTS 和 ArkUI 开发六款同屏游戏。语音模仿评分用动态时间规整（DTW）对齐两段音高曲线。六套逻辑测试共 389 个断言，仓库中有真机截图。
+- [Usagi Shima 自定义内容工具](https://github.com/Creeeeeeep/usagi-shima-custom-content) · 用 C# 在 Unity 游戏运行时注册自定义物品，配套素材生成工具和配置示例。
+
+我使用 AI 辅助编码，负责需求拆解、架构设计、测试与验收。
